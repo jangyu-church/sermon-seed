@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>설교 씨앗통 · 장유중앙교회</title>
+<meta name="theme-color" content="#4f7a3a">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="씨앗통">
+<style>:root{--bg:#faf7f2;--card:#fff;--ink:#2b2622;--soft:#6f665e;--line:#e6dfd5;--accent:#4f7a3a;--accent2:#f3e7d8;--ok:#2f7a4a;--warn:#b3402a}
+*{box-sizing:border-box}
+html{font-size:18px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;line-height:1.6;-webkit-text-size-adjust:100%}
+header{background:var(--accent);color:#fff;padding:18px 18px 14px;position:sticky;top:0;z-index:5}
+header h1{margin:0;font-size:1.45rem;letter-spacing:-.02em}
+header p{margin:2px 0 0;font-size:.9rem;opacity:.9}
+.hbtns{position:absolute;right:12px;top:14px;display:flex;gap:6px}
+.hbtns button{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:10px;padding:6px 10px;font-size:.8rem}
+main{max-width:760px;margin:0 auto;padding:16px 14px 60px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+label{display:block;font-weight:700;margin:6px 0 6px;font-size:.95rem}
+input,textarea,select{width:100%;font:inherit;font-size:1.05rem;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+input:focus,textarea:focus{outline:none;border-color:var(--accent)}
+textarea{min-height:110px;resize:vertical}
+.row{display:flex;gap:8px}
+.row>input{flex:1}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:12px;padding:12px 18px;font-size:1.05rem;font-weight:700;white-space:nowrap}
+.btn.light{background:var(--accent2);color:var(--accent)}
+.btn.small{padding:7px 12px;font-size:.85rem;border-radius:10px}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tabs button{flex:1;padding:12px;border-radius:12px;border:2px solid var(--line);background:#fff;font-weight:700;font-size:1rem;color:var(--soft)}
+.tabs button.on{border-color:var(--accent);color:var(--accent);background:var(--accent2)}
+h2{font-size:1.1rem;margin:18px 4px 8px;color:var(--accent)}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+.item .t{font-weight:800;font-size:1.05rem}
+.item .m{color:var(--soft);font-size:.88rem;margin-top:2px}
+.item ul{margin:8px 0 0;padding-left:20px}
+.item .snip{margin-top:8px;font-size:.95rem;background:#fbf8f3;border-left:4px solid var(--accent2);padding:6px 10px;border-radius:6px}
+.item a{color:var(--accent);font-weight:700}
+.tag{display:inline-block;font-size:.75rem;padding:2px 8px;border-radius:99px;background:var(--accent2);color:var(--accent);margin-right:4px;font-weight:700;vertical-align:middle}
+.tag.ban{background:#fde3dd;color:var(--warn)}
+.tag.ok{background:#dff1e5;color:var(--ok)}
+mark{background:#ffe58a;padding:0 2px;border-radius:3px}
+.msg{padding:14px;border-radius:12px;background:#fff;border:1px dashed var(--line);color:var(--soft);text-align:center}
+.msg.err{color:var(--warn);border-color:#f2c2b8}
+.msg.good{color:var(--ok);border-color:#bfe2cb}
+.busy{padding:18px;text-align:center;color:var(--soft)}
+.spin{display:inline-block;width:18px;height:18px;border:3px solid var(--accent2);border-top-color:var(--accent);border-radius:50%;animation:sp 1s linear infinite;vertical-align:-3px;margin-right:8px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.overlay{position:fixed;inset:0;background:rgba(43,38,34,.55);display:flex;align-items:center;justify-content:center;z-index:20;padding:20px}
+.overlay[hidden]{display:none}
+.overlay .box{max-width:420px;width:100%}
+.hint{font-size:.85rem;color:var(--soft);margin-top:6px}
+.ai{white-space:pre-wrap;background:#fffdf7;border:2px solid var(--accent2);border-radius:14px;padding:14px;font-size:1rem}
+.idxbar{display:flex;justify-content:space-between;align-items:center;gap:8px;max-width:760px;margin:0 auto;padding:8px 14px 0;font-size:.8rem;color:var(--soft)}
+.idxbar button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:4px 10px;font-size:.8rem;color:var(--soft);white-space:nowrap}
+</style>
+<script src="app-common.js"></script>
+</head><body>
+<header><h1>🌱 설교 씨앗통</h1><p>떠오른 생각을 담아 두고, 본문으로 꺼내 봅니다</p>
+<div class="hbtns"><button id="installBtn" hidden>📲 설치</button><button id="logout">🔒</button></div></header>
+<div class="idxbar"><span id="idxInfo">목차를 불러오는 중…</span><button id="refreshBtn">🔄 지금 새로고침</button></div>
+<main>
+  <div class="tabs">
+    <button data-tab="add" class="on">🌱 담기</button>
+    <button data-tab="find">📖 본문</button>
+    <button data-tab="all">🗂 전체</button>
+  </div>
+
+  <section id="tab-add">
+    <div class="box">
+      <label for="sText">떠오른 생각</label>
+      <textarea id="sText" placeholder="책, 그림, 산책, 뉴스에서 떠오른 생각을 한두 줄로 적어 두세요."></textarea>
+      <label for="sPassage">관련 본문 <span class="hint">(몰라도 됩니다)</span></label>
+      <input id="sPassage" placeholder="예: 출 16:4 / 로마서 8장">
+      <label for="sSource">어디서 왔나요? <span class="hint">(선택)</span></label>
+      <input id="sSource" list="srcList" placeholder="예: 책 『4000주』, 모네 그림, 새벽 산책">
+      <datalist id="srcList"><option value="책"><option value="그림·미술"><option value="영화·드라마"><option value="뉴스"><option value="묵상"><option value="심방·대화"></datalist>
+      <button id="sSave" class="btn" style="width:100%;margin-top:14px">씨앗통에 담기</button>
+      <div id="addMsg" style="margin-top:10px"></div>
+    </div>
+  </section>
+
+  <section id="tab-find" hidden>
+    <div class="box">
+      <label for="pq">본문</label>
+      <input id="pq" placeholder="예: 출애굽기 16 / 롬 8 / 시 23" enterkeyhint="search" autocomplete="off">
+      <p class="hint">같은 장으로 한 지난 설교와, 그 본문에 담아 둔 씨앗을 함께 보여 드립니다.</p>
+    </div>
+    <div id="findOut"></div>
+  </section>
+
+  <section id="tab-all" hidden>
+    <div class="box"><input id="aq" placeholder="씨앗 안에서 찾기 (비우면 전부)" autocomplete="off"></div>
+    <div id="allOut"></div>
+  </section>
+</main>
+<script>
+let SEEDS = [];
+async function loadSeeds() {
+  SEEDS = (await kvGet('seeds')) || [];
+  renderAll();
+  try { SEEDS = await api({ action: 'seeds' }); await kvSet('seeds', SEEDS); renderAll(); if (!$('#tab-find').hidden) findPassage(); } catch (e) {}
+}
+function seedHtml(s) {
+  return '<div class="item">' +
+    (s.used ? '<span class="tag ok">쓰임: ' + h(s.used) + '</span>' : '') +
+    (s.passage ? '<span class="tag">' + h(s.passage) + '</span>' : '') +
+    (s.pending ? '<span class="tag">저장 중…</span>' : '') +
+    '<div style="margin-top:4px">' + h(s.text) + '</div>' +
+    '<div class="m">' + h(s.date) + (s.source ? ' · ' + h(s.source) : '') + '</div>' +
+    '<div class="row" style="margin-top:8px;justify-content:flex-end">' +
+    (s.used ? '' : '<button class="btn small light" data-use="' + h(s.id) + '">설교에 썼어요</button>') +
+    '<button class="btn small light" data-del="' + h(s.id) + '">지우기</button></div></div>';
+}
+function seedsFor(p) {
+  return SEEDS.filter(s => { const sp = parsePassage(s.passage); return sp && sp.book === p.book && (!p.chapter || !sp.chapter || sp.chapter === p.chapter); });
+}
+function renderAll() {
+  const w = wordsOf($('#aq').value);
+  const list = SEEDS.filter(s => w.every(x => (s.passage + ' ' + s.text + ' ' + s.source).toLowerCase().includes(x)));
+  $('#allOut').innerHTML = list.length ? '<h2>씨앗 ' + list.length + '개</h2>' + list.map(seedHtml).join('') : '<div class="msg">씨앗이 없습니다.</div>';
+}
+async function save() {
+  const text = $('#sText').value.trim(), msg = $('#addMsg');
+  if (!text) { msg.innerHTML = '<div class="msg err">떠오른 생각을 적어 주세요.</div>'; return; }
+  const seed = { id: (crypto.randomUUID ? crypto.randomUUID() : String(Date.now())), date: new Date().toISOString().slice(0, 10),
+    passage: $('#sPassage').value.trim(), text, source: $('#sSource').value.trim(), used: '', pending: true };
+  SEEDS.unshift(seed); renderAll();
+  $('#sText').value = ''; $('#sPassage').value = ''; $('#sSource').value = '';
+  msg.innerHTML = '<div class="msg good">🌱 담았습니다.</div>';
+  try {
+    await api({ action: 'addSeed', id: seed.id, text: seed.text, passage: seed.passage, source: seed.source }, true);
+    delete seed.pending; await kvSet('seeds', SEEDS); renderAll();
+  } catch (e) {
+    SEEDS = SEEDS.filter(x => x !== seed); renderAll();
+    $('#sText').value = seed.text; $('#sPassage').value = seed.passage; $('#sSource').value = seed.source;
+    msg.innerHTML = '<div class="msg err">저장하지 못했습니다. 적은 글은 그대로 두었으니 다시 눌러 주세요. (' + h(e.message) + ')</div>';
+  }
+}
+function findPassage() {
+  const q = $('#pq').value.trim(), out = $('#findOut');
+  if (!q) { out.innerHTML = ''; return; }
+  const p = parsePassage(q);
+  if (!p) { out.innerHTML = '<div class="msg">"출애굽기 16", "롬 8"처럼 적어 주세요.</div>'; return; }
+  if (!INDEX) { busy(out, '목차를 받는 중입니다…'); return; }
+  const sermons = INDEX.sermons.filter(s => samePassage(s.name, p)).sort(bySort);
+  const seeds = seedsFor(p);
+  let html = '<h2>🌱 ' + h(passageLabel(p)) + '에 담아 둔 씨앗 (' + seeds.length + ')</h2>';
+  html += seeds.length ? seeds.map(seedHtml).join('') : '<div class="msg">아직 담아 둔 씨앗이 없습니다.</div>';
+  html += '<h2>📄 ' + h(passageLabel(p)) + '으로 한 지난 설교 (' + sermons.length + ')</h2>';
+  html += sermons.length ? sermons.map(s => sermonCard(s)).join('') : '<div class="msg">이 장으로 한 설교 기록이 없습니다.</div>';
+  html += '<div class="box" style="margin-top:14px"><button id="aiBtn" class="btn" style="width:100%">✨ 지난 설교와 겹치지 않는 새 시선 3가지</button><div id="aiOut" style="margin-top:10px"></div></div>';
+  out.innerHTML = html;
+  $('#aiBtn').onclick = () => angles(q);
+}
+async function angles(q) {
+  const out = $('#aiOut');
+  busy(out, '지난 설교와 씨앗을 살펴 새 시선을 찾는 중입니다… (10~20초)');
+  try {
+    const d = await api({ action: 'angles', q });
+    if (d.error === 'NO_KEY') { out.innerHTML = '<div class="msg">AI 열쇠(제미나이)가 아직 연결되지 않았습니다. 엔진 설정에서 연결하면 바로 쓸 수 있습니다.</div>'; return; }
+    out.innerHTML = '<div class="ai">' + h(d.text) + '</div>';
+  } catch (e) { fail(out, e); }
+}
+document.addEventListener('click', async e => {
+  const t = e.target;
+  if (t.dataset.tab) {
+    document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b === t));
+    ['add', 'find', 'all'].forEach(k => { $('#tab-' + k).hidden = k !== t.dataset.tab; });
+  }
+  if (t.dataset.use) {
+    const s = SEEDS.find(x => x.id === t.dataset.use);
+    const note = prompt('어느 설교에 썼나요? (예: 2027-01-03 주일)', new Date().toISOString().slice(0, 10));
+    if (note === null) return;
+    const old = s.used; s.used = note; renderAll(); if (!$('#tab-find').hidden) findPassage();
+    try { await api({ action: 'useSeed', id: s.id, note }, true); await kvSet('seeds', SEEDS); }
+    catch (err) { s.used = old; renderAll(); alert('저장하지 못했습니다: ' + err.message); }
+  }
+  if (t.dataset.del) {
+    if (!confirm('이 씨앗을 지울까요?')) return;
+    const keep = SEEDS; SEEDS = SEEDS.filter(x => x.id !== t.dataset.del); renderAll(); if (!$('#tab-find').hidden) findPassage();
+    try { await api({ action: 'deleteSeed', id: t.dataset.del }, true); await kvSet('seeds', SEEDS); }
+    catch (err) { SEEDS = keep; renderAll(); alert('지우지 못했습니다: ' + err.message); }
+  }
+});
+let ptimer = null;
+document.addEventListener('DOMContentLoaded', () => {
+  $('#sSave').onclick = save;
+  $('#pq').addEventListener('input', () => { clearTimeout(ptimer); ptimer = setTimeout(findPassage, 150); });
+  $('#aq').addEventListener('input', renderAll);
+});
+window.onUnlocked = () => { ensureIndex(findPassage); loadSeeds(); };
+window.onIndexRefreshed = findPassage;
+</script>
+
+<!-- 공통: 비밀번호 화면 + 설치 안내 (각 앱 index.html 아래쪽에 들어감) -->
+<div id="lock" class="overlay" hidden>
+  <div class="box">
+    <label for="pwInput">🔒 교역자 전용</label>
+    <p id="lockMsg" class="hint"></p>
+    <div class="row"><input id="pwInput" type="password" inputmode="numeric" autocomplete="current-password" placeholder="비밀번호"><button id="pwBtn" class="btn">열기</button></div>
+  </div>
+</div>
+<div id="installGuide" class="overlay" hidden>
+  <div class="box">
+    <label>📲 홈 화면에 설치하기</label>
+    <div id="iosGuide"><p>① 아래쪽 <b>공유 버튼(□↑)</b>을 누릅니다.<br>② <b>'홈 화면에 추가'</b>를 누릅니다.<br>③ 오른쪽 위 <b>'추가'</b>를 누르면 끝입니다.</p></div>
+    <div id="androidGuide"><p>① 오른쪽 위 <b>점 세 개(⋮)</b>를 누릅니다.<br>② <b>'홈 화면에 추가'</b> 또는 <b>'앱 설치'</b>를 누릅니다.<br>③ <b>'설치'</b>를 누르면 끝입니다.</p></div>
+    <button id="installClose" class="btn" style="width:100%">알겠습니다</button>
+  </div>
+</div>
+
+</body></html>
