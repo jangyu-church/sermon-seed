@@ -139,7 +139,7 @@ function isSermonRecord(s) { return s.kind === '설교 기록' && BOOKS.includes
 
 function sermonCard(f, q) {
   const words = wordsOf(q);
-  return '<div class="item"><span class="tag">' + h(f.kind) + '</span>' + (f.service ? '<span class="tag">' + h(f.service.slice(0, 24)) + '</span>' : '') +
+  return '<div class="item"><span class="tag">' + h(f.kind) + '</span>' + (f.service ? '<span class="tag">' + h(shortService(f.service)) + '</span>' : '') +
     '<div class="t">' + (q ? mark(f.title || f.name, q) : h(f.title || f.name)) + '</div>' +
     '<div class="m">' + h(f.date || (f.registered ? f.registered + ' 등록' : '')) + ' · ' + h(f.name) + '</div>' +
     (!q && f.points && f.points.length ? '<ul>' + f.points.map(p => '<li>' + h(p) + '</li>').join('') + '</ul>' : '') +
@@ -151,3 +151,5 @@ document.addEventListener('DOMContentLoaded', () => {
   $('#refreshBtn').onclick = rebuildIndex;
   $('#logout').onclick = async () => { setPw(''); await kvClear(); INDEX = null; location.reload(); };
 });
+
+function shortService(s) { return String(s || '').split(/[(,·]/)[0].trim().slice(0, 16); }

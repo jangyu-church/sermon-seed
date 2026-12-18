@@ -12,11 +12,16 @@
 *{box-sizing:border-box}
 html{font-size:18px}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;line-height:1.6;-webkit-text-size-adjust:100%}
-header{background:var(--accent);color:#fff;padding:18px 18px 14px;position:sticky;top:0;z-index:5}
+header{background:var(--accent);color:#fff;padding:16px 14px 14px;position:sticky;top:0;z-index:5}
+header .hin{max-width:760px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+header h1{white-space:nowrap}
+header .hsub{max-width:760px;margin:4px auto 0}
 header h1{margin:0;font-size:1.45rem;letter-spacing:-.02em}
 header p{margin:2px 0 0;font-size:.9rem;opacity:.9}
-.hbtns{position:absolute;right:12px;top:14px;display:flex;gap:6px}
-.hbtns button{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:10px;padding:6px 10px;font-size:.8rem}
+.hbtns{display:flex;gap:6px;flex-shrink:0}
+.hbtns button{display:flex;align-items:center;gap:4px;background:rgba(255,255,255,.16);color:#fff;border:1.5px solid rgba(255,255,255,.55);border-radius:10px;padding:7px 11px;font-size:.85rem;font-weight:700;white-space:nowrap}
+.hbtns button[hidden]{display:none}
+.hbtns svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 main{max-width:760px;margin:0 auto;padding:16px 14px 60px}
 .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
 label{display:block;font-weight:700;margin:6px 0 6px;font-size:.95rem}
@@ -56,11 +61,12 @@ mark{background:#ffe58a;padding:0 2px;border-radius:3px}
 .ai{white-space:pre-wrap;background:#fffdf7;border:2px solid var(--accent2);border-radius:14px;padding:14px;font-size:1rem}
 .idxbar{display:flex;justify-content:space-between;align-items:center;gap:8px;max-width:760px;margin:0 auto;padding:8px 14px 0;font-size:.8rem;color:var(--soft)}
 .idxbar button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:4px 10px;font-size:.8rem;color:var(--soft);white-space:nowrap}
+@media (max-width:520px){header h1{font-size:1.28rem}.hbtns button{padding:6px 8px;font-size:.78rem}.hbtns svg{width:14px;height:14px}header .hsub{font-size:.85rem}}
 </style>
 <script src="app-common.js"></script>
 </head><body>
-<header><h1>🌱 설교 씨앗통</h1><p>떠오른 생각을 담아 두고, 본문으로 꺼내 봅니다</p>
-<div class="hbtns"><button id="installBtn" hidden>📲 설치</button><button id="logout">🔒</button></div></header>
+<header><div class="hin"><h1>🌱 설교 씨앗통</h1>
+<div class="hbtns"><button id="installBtn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>설치</button><button id="logout" title="이 기기에서 잠그고 받아 둔 목차 지우기"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>잠그기</button></div></div><p class="hsub">떠오른 생각을 담아 두고, 본문으로 꺼내 봅니다</p></header>
 <div class="idxbar"><span id="idxInfo">목차를 불러오는 중…</span><button id="refreshBtn">🔄 지금 새로고침</button></div>
 <main>
   <div class="tabs">
@@ -72,11 +78,11 @@ mark{background:#ffe58a;padding:0 2px;border-radius:3px}
   <section id="tab-add">
     <div class="box">
       <label for="sText">떠오른 생각</label>
-      <textarea id="sText" placeholder="책, 그림, 산책, 뉴스에서 떠오른 생각을 한두 줄로 적어 두세요."></textarea>
+      <textarea id="sText" name="seed-text" autocomplete="off" placeholder="책, 그림, 산책, 뉴스에서 떠오른 생각을 한두 줄로 적어 두세요."></textarea>
       <label for="sPassage">관련 본문 <span class="hint">(몰라도 됩니다)</span></label>
-      <input id="sPassage" placeholder="예: 출 16:4 / 로마서 8장">
+      <input id="sPassage" name="seed-passage" autocomplete="off" placeholder="예: 출 16:4 / 로마서 8장">
       <label for="sSource">어디서 왔나요? <span class="hint">(선택)</span></label>
-      <input id="sSource" list="srcList" placeholder="예: 책 『4000주』, 모네 그림, 새벽 산책">
+      <input id="sSource" name="seed-origin" autocomplete="off" list="srcList" placeholder="예: 책 『4000주』, 모네 그림, 새벽 산책">
       <datalist id="srcList"><option value="책"><option value="그림·미술"><option value="영화·드라마"><option value="뉴스"><option value="묵상"><option value="심방·대화"></datalist>
       <button id="sSave" class="btn" style="width:100%;margin-top:14px">씨앗통에 담기</button>
       <div id="addMsg" style="margin-top:10px"></div>
